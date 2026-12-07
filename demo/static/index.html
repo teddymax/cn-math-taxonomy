@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cn-math-taxonomy · 本地演示站</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f6f7f9;--fg:#1f2328;--muted:#656d76;--card:#fff;--border:#d8dee4;--accent:#0969da;--accent-soft:#ddf4ff;--ok-bg:#dafbe1;--ok-fg:#1a7f37;--warn-bg:#fff8c5;--warn-fg:#7d4e00;--err-bg:#ffebe9;--err-fg:#cf222e;--pri:#2da44e;--jun:#0969da;--sen:#8250df}
+  @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#58a6ff;--accent-soft:#12283f;--ok-bg:#12261a;--ok-fg:#3fb950;--warn-bg:#2b2410;--warn-fg:#d29922;--err-bg:#2b1214;--err-fg:#f85149}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px 64px}
+  header{border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10}
+  .hd{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-size:15px;font-weight:600;white-space:nowrap}
+  .logo small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+  nav{display:flex;gap:2px;flex-wrap:wrap}
+  nav a{padding:5px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:13px;cursor:pointer}
+  nav a:hover{background:var(--accent-soft);color:var(--accent)}
+  nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .subs{display:flex;gap:2px;flex-wrap:wrap;border-left:1px solid var(--border);padding-left:12px}
+  .subs a{padding:4px 9px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:12px;cursor:pointer;white-space:nowrap}
+  .subs a:hover{background:var(--accent-soft)}
+  .subs a.on{background:var(--accent);color:#fff;font-weight:600}
+  h1{font-size:27px;font-weight:600;margin:0 0 8px;letter-spacing:-.3px}
+  h2{font-size:17px;font-weight:600;margin:0 0 6px}
+  h3{font-size:14px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0}
+  .steps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .step{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px}
+  .step b{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 18px;min-width:120px}
+  .stat b{display:block;font-size:20px;font-weight:600}
+  .stat span{color:var(--muted);font-size:12px}
+  .grade-title{font-size:13px;color:var(--muted);margin:22px 0 10px;font-weight:500}
+  .grade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .grade-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--pri);border-radius:10px;padding:13px 15px;cursor:pointer}
+  .grade-card.jun{border-left-color:var(--jun)}
+  .grade-card.sen{border-left-color:var(--sen)}
+  .grade-card:hover{border-color:var(--accent)}
+  .grade-card b{font-size:14px}
+  .grade-card span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  .page{padding-top:22px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap}
+  .tabs button{padding:5px 12px;font-size:12px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
+  .tabs button:hover{color:var(--accent)}
+  .tabs button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  input,select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg)}
+  input{min-width:210px}
+  button{font:inherit;font-size:13px;padding:6px 13px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--fg);cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .explore{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
+  @media(max-width:900px){.explore{grid-template-columns:1fr}}
+  .tree{max-height:660px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+  .gp{padding:7px 12px;font-size:12px;font-weight:600;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;color:var(--muted)}
+  .chap{border-bottom:1px solid var(--border)}
+  .chap-h{padding:7px 12px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;color:var(--fg)}
+  .chap-h:hover{background:var(--accent-soft)}
+  .chap-h .n{color:var(--muted);font-size:11px}
+  .topic-row{padding:7px 12px 7px 24px;font-size:13px;border-top:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .topic-row:hover{background:var(--accent-soft)}
+  .topic-row.sel{background:var(--accent-soft);font-weight:600}
+  .topic-row .id{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  td.id{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--border);background:var(--bg);margin-right:4px}
+  .badge.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:transparent}
+  .badge.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:transparent}
+  .badge.err{background:var(--err-bg);color:var(--err-fg);border-color:transparent}
+  .badge.pri{background:#dafbe1;color:#1a7f37;border-color:transparent}
+  .badge.jun{background:#ddf4ff;color:#0969da;border-color:transparent}
+  .badge.sen{background:#fbefff;color:#8250df;border-color:transparent}
+  .conn{border-top:1px solid var(--border);padding:9px 0}
+  .conn:first-child{border-top:none;padding-top:0}
+  .arrow{color:var(--accent);margin:0 6px}
+  .rel{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:999px;margin-left:6px}
+  .move{margin-top:3px;font-size:13px}
+  .note{color:var(--muted);font-size:12px}
+  .hint{color:var(--muted);font-size:13px}
+  .clusters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .cluster{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:2px 8px}
+  .prog{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .prog-node{flex:1;min-width:160px;background:var(--accent-soft);border-radius:8px;padding:9px 12px;font-size:12px}
+  .qbox{border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0}
+  .qprompt{font-size:15px;font-weight:500;margin-bottom:11px}
+  .choice{display:block;border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+  .choice:hover{border-color:var(--accent)}
+  .choice.sel{background:var(--accent-soft);border-color:var(--accent)}
+  .feedback{margin-top:11px;padding:11px;border-radius:8px;font-size:13px}
+  .feedback.ok{background:var(--ok-bg);color:var(--ok-fg)}
+  .feedback.err{background:var(--err-bg);color:var(--err-fg)}
+  .path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:7px 0}
+  .path-node{border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+  .path-node:hover{border-color:var(--accent)}
+  .path-node.weak{background:var(--warn-bg);border-color:transparent;color:var(--warn-fg)}
+  .footer{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--border);padding-top:12px}
+  .spin{color:var(--muted);padding:20px;text-align:center}
+  .empty{color:var(--muted);padding:14px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">cn-math-taxonomy <small>本地演示站</small></div>
+    <nav id="nav"><a data-v="home">首页</a><a data-v="explore">知识图谱</a><a data-v="patterns">模式层</a><a data-v="diagnose">诊断演示</a></nav>
+    <div class="subs" id="subjects"></div>
+    <span id="health" class="badge">加载中…</span>
+  </div>
+</header>
+<div class="wrap">
+  <div id="app" class="page"><div class="spin">加载中…</div></div>
+  <div class="footer">数据源：<code>data/</code>（知识点 · 先修边 · 题库 · 模式层）　|　容器只读挂载，不写回原数据　|　筛选维度对齐线上站点：<code>学科 → 学段 → 年级/册次 → 领域 → 章</code></div>
+</div>
+<script>
+const SUBJECTS=[['','数学'],['chinese','语文'],['english','英语'],['physics','物理'],['chemistry','化学'],['biology','生物'],['history','历史'],['geography','地理'],['morality','道德与法治'],['science','科学'],['politics','思想政治']];
+const HS={math:['高一','高二','选必一','选必二','选必三'],chinese:['必修上','必修下','选必上','选必中','选必下'],english:['必修第一册','必修第二册','必修第三册','选择性必修第一册','选择性必修第二册','选择性必修第三册','选择性必修第四册'],physics:['必修一','必修二','必修三','选必一','选必二','选必三'],politics:['必修一','必修二','必修三','必修四','选必一','选必二','选必三']};
+const S={health:null,topics:{},view:'home',subject:'',stage:'',grade:null,domain:'',sel:null,gradeOpen:{},answer:''};
+const app=document.getElementById('app');
+function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
+function clear(){app.replaceChildren()}
+function api(u,o){return fetch(u,o).then(r=>r.json())}
+function subjKey(s){return s||'math'}
+function stageOf(g){return g<=6?'pri':(g<=9?'jun':'sen')}
+function stageName(g){return g<=6?'小学':(g<=9?'初中':'高中')}
+function gradeLabel(s,g){if(g<=9)return ['一','二','三','四','五','六','七','八','九'][g-1]+'年级';const arr=HS[subjKey(s)]||['必修一','必修二','必修三','选必一','选必二','选必三'];return arr[g-10]||('grade '+g)}
+function urlFor(v,extra){const p=new URLSearchParams();if(S.subject)p.set('subject',S.subject);if(extra)Object.entries(extra).forEach(([k,x])=>x!==undefined&&x!==null&&x!==''&&p.set(k,x));return '#/'+v+(p.toString()?'?'+p:'')}
+function go(v,extra){location.hash=urlFor(v,extra)}
+function parseHash(){const h=(location.hash||'#/home').slice(2);const[v,qs]=h.split('?');const p={};new URLSearchParams(qs||'').forEach((x,k)=>p[k]=x);return{v:v||'home',p}}
+function allTopics(){return Object.values(S.topics).filter(t=>subjKey(t.subject)===subjKey(S.subject))}
+function domainList(){return [...new Set(allTopics().map(t=>t.domain).filter(Boolean))].sort()}
+function gradesInScope(){const set=new Set(allTopics().filter(t=>!S.stage||stageOf(t.grade)===S.stage).map(t=>t.grade));return[...set].sort((a,b)=>a-b)}
+function route(){
+  const{v,p}=parseHash();S.view=v;
+  if(p.subject!==undefined)S.subject=p.subject;
+  if(p.stage!==undefined)S.stage=p.stage;
+  if(p.grade!==undefined)S.grade=p.grade?Number(p.grade):null;
+  if(p.domain!==undefined)S.domain=p.domain;
+  if(p.id!==undefined)S.sel=p.id;
+  for(const a of document.querySelectorAll('#nav a'))a.className=a.dataset.v===v?'on':'';
+  for(const a of document.querySelectorAll('#subjects a'))a.className=(a.dataset.s||'')===S.subject?'on':'';
+  if(v==='home')renderHome();else if(v==='explore')renderExplore();else if(v==='patterns')renderPatterns();else if(v==='diagnose')renderDiagnose(p);else renderHome();
+}
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
+function initSubjects(){const box=document.getElementById('subjects');for(const[k,name]of SUBJECTS){const a=el('a','',name);a.dataset.s=k;a.onclick=()=>{S.subject=k;S.stage='';S.grade=null;S.domain='';S.sel=null;go(S.view==='home'?'home':S.view)};box.appendChild(a)}}
+async function init(){
+  const[h,t]=await Promise.all([api('/api/health'),api('/api/topics')]);
+  S.health=h;S.topics=t;initSubjects();
+  const b=document.getElementById('health');b.className='badge ok';b.textContent=`PASS · ${h.topicCount} 点 · ${h.questionCount} 题 · ${h.sliceCount} 切片`;
+  route();
+}
+
+function renderHome(){
+  clear();const list=allTopics();const name=SUBJECTS.find(x=>x[0]===S.subject)[1];
+  app.appendChild(el('h1','',name+'：先找到真正没学会的那一步'));
+  app.appendChild(el('p','sub','沿先修关系定位薄弱根因，再用思维模式层区分「不会」和「会了但没迁移」。本仓数据的本地演示，不是线上站点。'));
+  const st=el('div','steps');for(const[i,x]of ['选知识点','自适应答题','看根因和路径'].entries()){const d=el('div','step');d.appendChild(el('b','',i+1));d.appendChild(el('span','',x));st.appendChild(d)}app.appendChild(st);
+  const stats=el('div','stats');for(const[n,l]of [[list.length,'知识点'],[list.reduce((a,t)=>a+(t.questionCount||0),0),'题目'],[S.health.dependencyCount,'全库先修边'],[S.health.connectionCount,'横向连接']]){const d=el('div','stat');d.appendChild(el('b','',n.toLocaleString()));d.appendChild(el('span','',l));stats.appendChild(d)}app.appendChild(stats);
+  const bar=el('div','toolbar');const b1=el('button','primary','开始诊断');b1.onclick=()=>go('diagnose');const b2=el('button','','浏览知识图谱');b2.onclick=()=>go('explore');bar.appendChild(b1);bar.appendChild(b2);app.appendChild(bar);
+  const byStage={pri:[],jun:[],sen:[]};for(const g of gradesInScope())byStage[stageOf(g)].push(g);
+  for(const[stg,label]of [['pri','小学'],['jun','初中'],['sen','高中']]){
+    if(!byStage[stg].length)continue;
+    app.appendChild(el('div','grade-title',label));const grid=el('div','grade-grid');
+    for(const g of byStage[stg]){const n=list.filter(t=>t.grade===g).length;const card=el('div','grade-card '+stg);card.appendChild(el('b','',gradeLabel(S.subject,g)));card.appendChild(el('span','',n+' 个知识点 · 点击进入图谱'));card.onclick=()=>go('explore',{grade:g,stage:stg});grid.appendChild(card)}
+    app.appendChild(grid);
+  }
+}
+
+function renderExplore(){
+  clear();app.appendChild(el('h1','',SUBJECTS.find(x=>x[0]===S.subject)[1]+' · 知识图谱'));
+  const bar=el('div','toolbar');const tabs=el('div','tabs');
+  for(const[k,n]of [['','全部'],['pri','小学'],['jun','初中'],['sen','高中']]){const b=el('button',S.stage===k?'on':'',n);b.onclick=()=>{S.stage=k;S.grade=null;S.sel=null;go('explore',{grade:'',domain:S.domain})};tabs.appendChild(b)}bar.appendChild(tabs);
+  const search=el('input');search.placeholder='搜索名称或 ID';bar.appendChild(search);
+  const sel=el('select');const o0=el('option','','全部年级');o0.value='';sel.appendChild(o0);
+  for(const g of gradesInScope()){const o=el('option','',gradeLabel(S.subject,g));o.value=g;if(S.grade===g)o.selected=true;sel.appendChild(o)}
+  sel.onchange=()=>{S.grade=sel.value?Number(sel.value):null;S.sel=null;go('explore',{grade:S.grade||'',domain:S.domain})};bar.appendChild(sel);
+  const dom=el('select');const d0=el('option','','全部领域');d0.value='';dom.appendChild(d0);
+  for(const d of domainList()){const o=el('option','',d);o.value=d;if(S.domain===d)o.selected=true;dom.appendChild(o)}
+  dom.onchange=()=>{S.domain=dom.value;go('explore',{grade:S.grade||'',domain:S.domain})};bar.appendChild(dom);app.appendChild(bar);
+  app.appendChild(el('p','hint',`学段 / 年级 / 领域筛选 + 按年级·册·章折叠；当前 ${S.stage?stageName(S.grade||1):'全部学段'}${S.grade?' · '+gradeLabel(S.subject,S.grade):''}${S.domain?' · '+S.domain:''}。点知识点看右侧详情。`));
+  const grid=el('div','explore');const left=el('div','tree');const right=el('div');grid.appendChild(left);grid.appendChild(right);app.appendChild(grid);
+  function draw(){
+    left.replaceChildren();const kw=search.value.trim().toLowerCase();
+    const items=allTopics().filter(t=>(!S.stage||stageOf(t.grade)===S.stage)&&(!S.grade||t.grade===S.grade)&&(!S.domain||t.domain===S.domain)&&(!kw||t.name.toLowerCase().includes(kw)||t.id.includes(kw)));
+    if(!items.length){left.appendChild(el('div','empty','没有匹配的知识点'));return}
+    const byGrade={};for(const t of items){(byGrade[t.grade]=byGrade[t.grade]||[]).push(t)}
+    for(const g of Object.keys(byGrade).sort((a,b)=>a-b)){
+      left.appendChild(el('div','gp',stageName(Number(g))+' · '+gradeLabel(S.subject,Number(g))+'（'+byGrade[g].length+'）'));
+      const byChap={};for(const t of byGrade[g]){(byChap[t.chapter||'未分章']=byChap[t.chapter||'未分章']||[]).push(t)}
+      for(const[chap,ts]of Object.entries(byChap)){
+        const wrap=el('div','chap');const key=g+'|'+chap;const open=S.gradeOpen[key]!==false;
+        const h=el('div','chap-h');h.appendChild(el('span','',(open?'▾ ':'▸ ')+chap));h.appendChild(el('span','n',ts.length+' 点'));h.onclick=()=>{S.gradeOpen[key]=!open;draw()};wrap.appendChild(h);
+        if(open)for(const t of ts){const r=el('div','topic-row'+(S.sel===t.id?' sel':''));r.appendChild(el('span','',t.name));r.appendChild(el('span','id',String(t.questionCount||0)+'题'));r.onclick=()=>{S.sel=t.id;draw();loadDetail(t.id,right)};wrap.appendChild(r)}
+        left.appendChild(wrap);
+      }
+    }
+  }
+  search.oninput=draw;draw();
+  if(S.sel)loadDetail(S.sel,right);else right.appendChild(el('div','card','点选左侧知识点查看详情'));
+}
+async function loadDetail(tid,right){
+  right.replaceChildren(el('div','card','加载中…'));
+  const t=await api('/api/topic?id='+encodeURIComponent(tid));right.replaceChildren();
+  if(t.error){right.appendChild(el('div','feedback err',t.error));return}
+  const c=el('div','card');
+  c.appendChild(el('span','badge '+stageOf(t.grade),stageName(t.grade)));c.appendChild(el('span','badge',gradeLabel(t.subject,t.grade)));c.appendChild(el('span','badge',t.domain||'—'));c.appendChild(el('span','badge',t.type||'—'));
+  c.appendChild(el('h2','',t.name));c.appendChild(el('p','id',t.id));c.appendChild(el('p','sub',t.chapter||''));
+  const d=el('button','primary','诊断这个知识点');d.onclick=()=>go('diagnose',{target:t.id});c.appendChild(d);right.appendChild(c);
+  const pc=el('div','card');pc.appendChild(el('h3','','先修（往回追）'));
+  if(!t.prereqs.length)pc.appendChild(el('p','hint','无先修，属于根节点'));
+  for(const pr of t.prereqs){const r=el('div','topic-row');r.appendChild(el('span','',S.topics[pr.id]?S.topics[pr.id].name:pr.id));r.appendChild(el('span','badge '+(pr.strength==='hard'?'warn':''),pr.strength));r.title=pr.reason;r.onclick=()=>go('explore',{id:pr.id,grade:S.topics[pr.id]?S.topics[pr.id].grade:'',domain:S.domain});pc.appendChild(r)}right.appendChild(pc);
+  const sc=el('div','card');sc.appendChild(el('h3','','被哪些知识点依赖'));
+  if(!t.successors.length)sc.appendChild(el('p','hint','无后续节点'));
+  for(const su of t.successors.slice(0,40)){const r=el('div','topic-row');r.appendChild(el('span','',S.topics[su.id]?S.topics[su.id].name:su.id));r.appendChild(el('span','badge',su.strength));r.onclick=()=>go('explore',{id:su.id,grade:S.topics[su.id]?S.topics[su.id].grade:'',domain:S.domain});sc.appendChild(r)}right.appendChild(sc);
+  const mc=el('div','card');mc.appendChild(el('h3','','模式层归属'));
+  if(!t.patterns.length)mc.appendChild(el('p','hint','该点未挂接思维模式切片（当前只建了「数形结合」一种模式）'));
+  for(const m of t.patterns){mc.appendChild(el('p','',m.sliceName+'（'+m.stage+'，切片 '+m.peerCount+' 点）'));for(const cn of m.connections){const other=cn.from===tid?cn.to:cn.from;mc.appendChild(el('div','note','↔ '+(S.topics[other]?S.topics[other].name:other)+' · '+cn.relation+' · '+cn.move))}}right.appendChild(mc);
+  const qc=el('div','card');qc.appendChild(el('h3','','样题（答案折叠）'));
+  const tb=el('table');const th=el('tr');for(const x of ['ID','难度','题干','答案'])th.appendChild(el('th','',x));tb.appendChild(th);
+  for(const q of t.questions){const tr=el('tr');tr.appendChild(el('td','id',q.id));tr.appendChild(el('td','',q.difficulty));tr.appendChild(el('td','',q.prompt.slice(0,80)+(q.prompt.length>80?'…':'')));const td=el('td');const show=el('button','','显示');show.onclick=()=>{td.textContent=q.answer};td.appendChild(show);tr.appendChild(td);tr.onclick=e=>{if(e.target!==show)go('diagnose',{target:tid,q:q.id})};tb.appendChild(tr)}
+  qc.appendChild(tb);right.appendChild(qc);
+}
+
+function renderPatterns(){
+  clear();app.appendChild(el('h1','','模式层 · 数形结合（方案 B）'));app.appendChild(el('p','sub','父模式 + 年级切片。切换学生年级，验证高年级内容不会被加载。'));
+  const bar=el('div','toolbar');bar.appendChild(el('span','hint','模拟学生当前年级：'));
+  for(const g of [null,7,8,10]){const b=el('button',S.grade===g?'on':'',g===null?'全部':g+' 年级');b.onclick=()=>{S.grade=g;renderPatterns()};bar.appendChild(b)}app.appendChild(bar);
+  const host=el('div');app.appendChild(host);
+  api('/api/patterns').then(p=>{
+    const shown=S.grade===null?p.slices:p.slices.filter(s=>s.grade<=S.grade);
+    host.appendChild(el('p','hint',S.grade===null?'显示全部 '+p.slices.length+' 个切片。':'模拟 '+S.grade+' 年级：只加载 '+shown.length+'/'+p.slices.length+' 个切片。'));
+    for(const s of shown)host.appendChild(patternCard(s,p));
+    const card=el('div','card');card.appendChild(el('h2','','跨年级进阶（progression）'));card.appendChild(el('p','sub','只表达同一思维方法的进阶，不参与按年级加载。'));
+    const prog=el('div','prog');for(const pr of p.progression){const a=p.slices.find(x=>x.id===pr.from),b=p.slices.find(x=>x.id===pr.to);prog.appendChild(el('div','prog-node',a.name+'（'+a.grade+'）'));prog.appendChild(el('div','','→'));prog.appendChild(el('div','prog-node',b.name+'（'+b.grade+'）'));prog.appendChild(el('div','prog-node',pr.relation+'：'+pr.bridgeNote))}card.appendChild(prog);host.appendChild(card);
+  });
+}
+function patternCard(s,p){
+  const card=el('div','card');const head=el('div','toolbar');head.style.justifyContent='space-between';
+  const l=el('div');l.appendChild(el('h2','',s.name));l.appendChild(el('p','sub',s.stage));head.appendChild(l);
+  const m=el('div');for(const x of ['grade '+s.grade,s.topicIds.length+' 点',s.connections.length+' 连接'])m.appendChild(el('span','badge',x));head.appendChild(m);card.appendChild(head);
+  const cl=el('div','clusters');for(const c of s.clusters||[])cl.appendChild(el('span','cluster',c.name+' · '+c.topicIds.length+' 点'));card.appendChild(cl);
+  const grid=el('div','explore');grid.style.marginTop='14px';
+  const tc=el('div','card');tc.appendChild(el('h3','','切片内知识点'));
+  const tb=el('table');const th=el('tr');for(const x of ['ID','名称','年级','题数'])th.appendChild(el('th','',x));tb.appendChild(th);
+  for(const id of s.topicIds){const t=S.topics[id]||{};const tr=el('tr');tr.appendChild(el('td','id',id));tr.appendChild(el('td','',t.name||id));tr.appendChild(el('td','',String(t.grade??'—')));tr.appendChild(el('td','',String(t.questionCount??'—')));tr.onclick=()=>go('explore',{id:id,grade:t.grade||'',domain:''});tb.appendChild(tr)}tc.appendChild(tb);grid.appendChild(tc);
+  const cc=el('div','card');cc.appendChild(el('h3','','横向连接（现有先修图上缺失）'));
+  for(const c of s.connections){const d=el('div','conn');const ln=el('div');ln.appendChild(el('span','',S.topics[c.from]?S.topics[c.from].name:c.from));ln.appendChild(el('span','arrow','↔'));ln.appendChild(el('span','',S.topics[c.to]?S.topics[c.to].name:c.to));ln.appendChild(el('span','rel',c.relation));d.appendChild(ln);d.appendChild(el('div','move','思维动作：'+c.move));d.appendChild(el('div','note',c.note));cc.appendChild(d)}grid.appendChild(cc);card.appendChild(grid);return card;
+}
+
+function renderDiagnose(p){
+  clear();app.appendChild(el('h1','',SUBJECTS.find(x=>x[0]===S.subject)[1]+' · 诊断演示'));
+  app.appendChild(el('p','sub','先按学段/年级筛选再选题；答题 → 判分 → 答错沿先修回溯 → 叠加模式层。'));
+  const bar=el('div','toolbar');const tabs=el('div','tabs');
+  for(const[k,n]of [['','全部'],['pri','小学'],['jun','初中'],['sen','高中']]){const b=el('button',S.stage===k?'on':'',n);b.onclick=()=>{S.stage=k;S.grade=null;go('diagnose',{target:'',q:'',grade:''})};tabs.appendChild(b)}bar.appendChild(tabs);
+  const sel=el('select');const o0=el('option','','全部年级');o0.value='';sel.appendChild(o0);
+  for(const g of gradesInScope()){const o=el('option','',gradeLabel(S.subject,g));o.value=g;if(S.grade===g)o.selected=true;sel.appendChild(o)}
+  sel.onchange=()=>{S.grade=sel.value?Number(sel.value):null;go('diagnose',{target:'',q:'',grade:S.grade||''})};bar.appendChild(sel);app.appendChild(bar);
+  const target=p.target||'cnm_221';const host=el('div');app.appendChild(host);
+  const pool=allTopics().filter(t=>(!S.stage||stageOf(t.grade)===S.stage)&&(!S.grade||t.grade===S.grade)&&t.questionCount>0);
+  const tb=el('div','toolbar');tb.appendChild(el('span','hint','目标知识点：'));
+  const pick=el('select');const pk0=el('option','','从筛选范围选一个知识点…');pk0.value='';pick.appendChild(pk0);
+  for(const t of pool.slice(0,400)){const o=el('option','',t.name+'（'+gradeLabel(t.subject,t.grade)+' · '+t.questionCount+'题）');o.value=t.id;if(t.id===target)o.selected=true;pick.appendChild(o)}
+  pick.onchange=()=>{if(pick.value)go('diagnose',{target:pick.value,q:''})};tb.appendChild(pick);
+  const custom=el('input');custom.placeholder='或直接输入 ID';tb.appendChild(custom);
+  const cb=el('button','','诊断');cb.onclick=()=>{if(custom.value.trim())go('diagnose',{target:custom.value.trim(),q:''});else if(pick.value)go('diagnose',{target:pick.value,q:''})};tb.appendChild(cb);app.appendChild(tb);
+  api('/api/topic?id='+encodeURIComponent(target)).then(t=>{
+    if(t.error){host.appendChild(el('div','feedback err',t.error));return}
+    host.appendChild(el('h2','',t.name));host.appendChild(el('p','sub',(t.chapter||'')+' · '+t.questions.length+' 题 · 模式层 '+t.patterns.length+' 个切片'));
+    const qs=p.q?t.questions.filter(x=>x.id===p.q):t.questions;
+    if(!qs.length){host.appendChild(el('div','empty','该知识点下没有这道题目'));return}
+    drawQuestion(host,t,qs,0);
+  }).catch(e=>host.appendChild(el('div','feedback err',String(e))));
+}
+function drawQuestion(host,topic,qs,idx){
+  const box=el('div','qbox');host.appendChild(box);const q=qs[idx];
+  box.appendChild(el('span','badge',q.difficulty));box.appendChild(el('span','badge',q.type));box.appendChild(el('span','badge',q.id));box.appendChild(el('div','qprompt',q.prompt));
+  const inp=el('input');let choices=null;
+  if(q.type==='choice'&&q.choices){choices=el('div');for(const c of q.choices){const lab=el('label','choice');lab.textContent=c.key+'. '+c.text;lab.onclick=()=>{S.answer=c.key;for(const x of choices.children)x.className='choice'+(x.dataset.k===c.key?' sel':'')};lab.dataset.k=c.key;choices.appendChild(lab)}box.appendChild(choices)}
+  else{inp.placeholder='输入答案';box.appendChild(inp);inp.oninput=()=>S.answer=inp.value}
+  const btns=el('div','toolbar');btns.style.marginTop='13px';const submit=el('button','primary','提交判分');const next=el('button','','下一题');next.disabled=idx>=qs.length-1;
+  submit.onclick=async()=>{const ans=S.answer||inp.value;const r=await api('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questionId:q.id,answer:ans})});renderFeedback(host,topic,qs,idx,box,r)};
+  next.onclick=()=>{box.remove();const old=host.querySelector('.fb-host');if(old)old.remove();drawQuestion(host,topic,qs,idx+1)};
+  btns.appendChild(submit);btns.appendChild(next);box.appendChild(btns);
+}
+function renderFeedback(host,topic,qs,idx,box,r){
+  let fb=host.querySelector('.fb-host');if(fb)fb.remove();fb=el('div','card fb-host');host.appendChild(fb);
+  if(r.error){fb.appendChild(el('div','feedback err',r.error));return}
+  fb.appendChild(el('div','feedback '+(r.correct?'ok':'err'),r.correct?'正确':'答错了'));
+  fb.appendChild(el('div','note','你的答案：'+r.given+'　|　标准答案：'+r.expected));
+  if(r.explanation)fb.appendChild(el('div','note',r.explanation));
+  if(!r.correct){
+    fb.appendChild(el('h3','','沿先修往回追（薄弱根因候选）'));
+    api('/api/prereqs?id='+encodeURIComponent(topic.id)+'&depth=3').then(chain=>{
+      for(let i=0;i<chain.levels.length;i++){const line=el('div','path');line.appendChild(el('span','hint','第 '+(i+1)+' 层：'));for(const n of chain.levels[i]){const nd=el('span','path-node '+(n.strength==='hard'?'weak':''),n.name);nd.title=n.reason;nd.onclick=()=>go('explore',{id:n.id,grade:n.grade||'',domain:''});line.appendChild(nd)}fb.appendChild(line)}
+      fb.appendChild(el('p','hint','硬依赖(hard，橙框)优先补；软依赖(soft)表示有帮助但非必需。'));
+    });
+    fb.appendChild(el('h3','','叠加模式层：没学会，还是没迁移？'));
+    if(!topic.patterns.length)fb.appendChild(el('p','hint','该点未挂接模式层切片，诊断只能定位到知识点层面。'));
+    for(const m of topic.patterns){fb.appendChild(el('p','',m.sliceName+'（'+m.stage+'）· 同切片 '+m.peerCount+' 点'));for(const c of m.connections){const other=c.from===topic.id?c.to:c.from;fb.appendChild(el('div','note','↔ '+(S.topics[other]?S.topics[other].name:other)+'：'+c.move+'。若那个点会做、这里不会，问题在迁移，不在底层知识。'))}}
+  }
+}
+init().catch(e=>{document.getElementById('health').className='badge err';document.getElementById('health').textContent='加载失败：'+e.message;app.textContent='加载失败：'+e.message});
+</script>
+</body>
+</html>

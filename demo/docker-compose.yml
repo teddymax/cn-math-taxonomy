@@ -1,0 +1,15 @@
+services:
+  taxonomy-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cn-math-taxonomy-demo:latest
+    container_name: cn-math-taxonomy-demo
+    ports:
+      - "127.0.0.1:8099:8099"
+    volumes:
+      - ../data:/app/data:ro
+    environment:
+      DATA_DIR: /app/data
+      PORT: "8099"
+    restart: unless-stopped
