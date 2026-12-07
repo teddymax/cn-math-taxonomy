@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -235,6 +236,28 @@ async function handleApi(req, res, url) {
   return sendJson(res, 404, { error: 'not_found' });
 }
 
+/* ---- 静态资源：gzip + ETag 协商缓存 ----
+ * 数据 JSON 单次几 MB，公网传输慢会导致前端长时间停在「正在加载…」。
+ * 对文本类资源预生成 gzip 并按 mtime+size 缓存；浏览器带 If-None-Match
+ * 时返回 304 不重传。ETag 用文件内容 hash 保证数据更新后能立刻失效。 */
+const bodyCache = new Map(); // abs path -> { etag, raw, gz }
+const COMPRESSIBLE = /\/(json|javascript|xml|plain)|text\/|\+json|svg\+xml/;
+
+function compressible(ct) { return COMPRESSIBLE.test(ct) || ct.startsWith('text/'); }
+
+function cachedBody(file, st, ct) {
+  const hit = bodyCache.get(file);
+  if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size && hit.ct === ct) return hit;
+  const raw = fs.readFileSync(file);
+  const etag = '"' + crypto.createHash('sha256').update(raw).digest('base64url').slice(0, 24) + '"';
+  const entry = {
+    mtimeMs: st.mtimeMs, size: st.size, ct, etag, raw,
+    gz: compressible(ct) && raw.length > 1024 ? zlib.gzipSync(raw, { level: 6 }) : null
+  };
+  bodyCache.set(file, entry);
+  return entry;
+}
+
 function safeResolve(urlPath) {
   let p;
   try { p = decodeURIComponent(urlPath.split('?')[0]); } catch { return null; }
@@ -280,12 +303,31 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('404 Not Found: ' + req.url);
   }
+  let st;
+  try { st = fs.statSync(file); } catch { res.writeHead(404); return res.end('404'); }
   const ext = path.extname(file).toLowerCase();
-  res.writeHead(200, {
-    'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Cache-Control': 'no-cache, no-store, must-revalidate'
-  });
-  fs.createReadStream(file).pipe(res);
+  const ct = MIME[ext] || 'application/octet-stream';
+  const entry = cachedBody(file, st, ct);
+  const headers = {
+    'Content-Type': ct,
+    'Cache-Control': 'no-cache',           // 每次协商，数据更新即生效；304 不重传正文
+    'ETag': entry.etag,
+    'Vary': 'Accept-Encoding'
+  };
+  if (req.headers['if-none-match'] === entry.etag) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+  const gzipOK = /\bgzip\b/i.test(req.headers['accept-encoding'] || '');
+  if (gzipOK && entry.gz) {
+    headers['Content-Encoding'] = 'gzip';
+    headers['Content-Length'] = entry.gz.length;
+    res.writeHead(200, headers);
+    return res.end(req.method === 'HEAD' ? undefined : entry.gz);
+  }
+  headers['Content-Length'] = entry.raw.length;
+  res.writeHead(200, headers);
+  res.end(req.method === 'HEAD' ? undefined : entry.raw);
 });
 
 server.listen(PORT, '0.0.0.0', () => {
