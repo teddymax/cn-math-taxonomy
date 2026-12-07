@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0",
+  "id": "pattern-shu-xing-jiehe",
+  "name": "数形结合",
+  "description": "把抽象数量关系映射到直观图形，或从图形读出数量关系",
+  "thinkingMove": "在数与形之间做双向转换：用形承载数，或由形读数",
+  "scope": "数学（topics.json 中 subject 为空的节点）",
+  "note": "一年级 cnm_p004「5以内数的分与合」是该模式的前驱种子，但单点不足以构成连接，暂不建 slice。本文件只描述横向思维连接，不改变 topics.json / dependencies.json 的纵向先修语义。",
+  "slices": [
+    {
+      "id": "g7-shu-xing-jiehe",
+      "parentId": "pattern-shu-xing-jiehe",
+      "name": "数形结合（七年级）",
+      "grade": 7,
+      "prerequisiteGrade": 7,
+      "stage": "一维数轴 → 二维坐标",
+      "topicIds": [
+        "cnm_004",
+        "cnm_005",
+        "cnm_007",
+        "cnm_078",
+        "cnm_095",
+        "cnm_082",
+        "cnm_083"
+      ],
+      "clusters": [
+        {
+          "id": "g7-number-line",
+          "name": "数轴：把数映射到直线",
+          "topicIds": ["cnm_004", "cnm_005", "cnm_007", "cnm_078", "cnm_095"]
+        },
+        {
+          "id": "g7-coordinate-plane",
+          "name": "坐标系：把有序数对映射到平面",
+          "topicIds": ["cnm_082", "cnm_083"]
+        }
+      ],
+      "connections": [
+        {
+          "from": "cnm_005",
+          "to": "cnm_078",
+          "relation": "same-move-different-domain",
+          "move": "把抽象的数放到数轴上表示",
+          "note": "承载域从有理数扩展到实数，思维动作不变"
+        },
+        {
+          "from": "cnm_005",
+          "to": "cnm_095",
+          "relation": "same-move-different-object",
+          "move": "用数轴表示数或数的范围",
+          "note": "从表示单个的数到表示解集区间，数轴从点变为范围"
+        },
+        {
+          "from": "cnm_005",
+          "to": "cnm_007",
+          "relation": "figure-as-reasoning-tool",
+          "move": "用数轴上的距离解释绝对值",
+          "note": "|a| 是 a 到原点的距离，数轴是推理工具而非仅作表示"
+        },
+        {
+          "from": "cnm_004",
+          "to": "cnm_082",
+          "relation": "dimension-extension",
+          "move": "用位置表示数",
+          "note": "一维数轴的一个数扩展到二维平面的有序数对"
+        },
+        {
+          "from": "cnm_082",
+          "to": "cnm_083",
+          "relation": "from-representation-to-reading",
+          "move": "从描点到读位置属性",
+          "note": "会画点之后还需从坐标反读象限与轴上特征"
+        }
+      ]
+    },
+    {
+      "id": "g8-shu-xing-jiehe",
+      "parentId": "pattern-shu-xing-jiehe",
+      "name": "数形结合（八年级）",
+      "grade": 8,
+      "prerequisiteGrade": 8,
+      "stage": "函数图象：用形读关系",
+      "topicIds": [
+        "cnm_197",
+        "cnm_198",
+        "cnm_200",
+        "cnm_201",
+        "cnm_205",
+        "cnm_206",
+        "cnm_207",
+        "cnm_208",
+        "cnm_209",
+        "cnm_210"
+      ],
+      "clusters": [
+        {
+          "id": "g8-graph-read",
+          "name": "图象与代数互读",
+          "topicIds": ["cnm_197", "cnm_198", "cnm_200", "cnm_201", "cnm_205"]
+        },
+        {
+          "id": "g8-graph-solve",
+          "name": "同一图象解不同问题",
+          "topicIds": ["cnm_206", "cnm_207", "cnm_208"]
+        },
+        {
+          "id": "g8-graph-model",
+          "name": "情境建模",
+          "topicIds": ["cnm_209", "cnm_210"]
+        }
+      ],
+      "connections": [
+        {
+          "from": "cnm_197",
+          "to": "cnm_198",
+          "relation": "representation-shift",
+          "move": "图象法与解析式、列表法互换",
+          "note": "同一个函数关系在三种表征间转换"
+        },
+        {
+          "from": "cnm_200",
+          "to": "cnm_201",
+          "relation": "special-to-general",
+          "move": "从过原点的直线推广到一般直线",
+          "note": "正比例函数是一次函数的特例，图象差异是是否过原点"
+        },
+        {
+          "from": "cnm_201",
+          "to": "cnm_205",
+          "relation": "algebra-geometry-loop",
+          "move": "解析式画图象，图象点反求解析式",
+          "note": "待定系数法是数与形之间的双向通道"
+        },
+        {
+          "from": "cnm_206",
+          "to": "cnm_207",
+          "relation": "same-figure-different-question",
+          "move": "从同一条直线读出方程的根与不等式的解集",
+          "note": "交点的横坐标读方程解，图象上下位置读不等式解集"
+        },
+        {
+          "from": "cnm_206",
+          "to": "cnm_208",
+          "relation": "same-figure-different-question",
+          "move": "从两条直线的交点读方程组的解",
+          "note": "与上一连接共享图象视角，但读的是两线关系"
+        },
+        {
+          "from": "cnm_209",
+          "to": "cnm_210",
+          "relation": "modeling-application",
+          "move": "把真实情境中的变化关系建成函数并用图象分析",
+          "note": "建模层锚点，连接层只标注迁移关系，不替代建模题"
+        }
+      ]
+    },
+    {
+      "id": "g10-shu-xing-jiehe",
+      "parentId": "pattern-shu-xing-jiehe",
+      "name": "数形结合（高一）",
+      "grade": 10,
+      "prerequisiteGrade": 10,
+      "stage": "抽象函数：关系与边界",
+      "topicIds": ["cnm_h027", "cnm_h028"],
+      "clusters": [
+        {
+          "id": "g10-function-core",
+          "name": "函数概念与定义域",
+          "topicIds": ["cnm_h027", "cnm_h028"]
+        }
+      ],
+      "connections": [
+        {
+          "from": "cnm_h027",
+          "to": "cnm_h028",
+          "relation": "definition-and-boundary",
+          "move": "从对应关系推进到可用范围",
+          "note": "函数概念中的对应关系决定了定义域约束；本切片仅两个锚点，作为初中图象经验向高中抽象函数过渡的接口"
+        }
+      ]
+    }
+  ],
+  "progression": [
+    {
+      "from": "g7-shu-xing-jiehe",
+      "to": "g8-shu-xing-jiehe",
+      "relation": "从静态位置到动态对应",
+      "bridgeNote": "数轴/坐标系上的点 → 函数图象上的点随自变量变化"
+    },
+    {
+      "from": "g8-shu-xing-jiehe",
+      "to": "g10-shu-xing-jiehe",
+      "relation": "从具体函数到抽象函数",
+      "bridgeNote": "一次函数图象 → 一般函数概念与定义域约束"
+    }
+  ],
+  "invariants": [
+    "slice.topicIds 中所有点的 grade <= slice.grade",
+    "slice.topicIds 中所有点的全部先修祖先 grade <= slice.grade",
+    "学生当前年级 < slice.grade 时不得加载该 slice",
+    "所有 topicIds 必须存在于 topics.json 且 subject 为空（数学）",
+    "connections 的 from/to 与 clusters 的 topicIds 必须包含在所属 slice 的 topicIds 内",
+    "progression 引用的 slice id 必须存在，且只允许从低年级指向高年级"
+  ]
+}
