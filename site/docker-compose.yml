@@ -11,4 +11,5 @@ services:
     volumes:
       - ./:/app/site:ro
       - ../data:/app/data:ro
+      - ../state:/app/state
     restart: unless-stopped
