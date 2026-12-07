@@ -1,0 +1,14 @@
+services:
+  site:
+    image: node:20-alpine
+    container_name: cn-math-taxonomy-site
+    working_dir: /app
+    command: node /app/site/server.mjs
+    ports:
+      - "127.0.0.1:8100:8100"
+    environment:
+      PORT: "8100"
+    volumes:
+      - ./:/app/site:ro
+      - ../data:/app/data:ro
+    restart: unless-stopped

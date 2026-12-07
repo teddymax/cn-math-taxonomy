@@ -13,3 +13,7 @@ PROMPT*.md
 chain.sh
 .cf-token-workers
 .wrangler/
+.workbuddy/
+site/kp/
+site/sitemap.xml
+site/robots.txt
